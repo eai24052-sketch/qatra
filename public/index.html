@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قطرة | إدارة بنك الدم</title>
+<meta name="description" content="مخزون الدم حسب الفصيلة، مواعيد التبرع، وطلبات المستشفيات.">
+<meta name="theme-color" content="#A8102A">
+<meta property="og:title" content="قطرة | إدارة بنك الدم">
+<meta property="og:description" content="مخزون الدم حسب الفصيلة، مواعيد التبرع، وطلبات المستشفيات.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="/">قطرة</a><nav><a href="#donate">تبرّع</a><a href="#request">طلب للمستشفى</a><a href="#track">تابع بالرمز</a></nav></header>
+<main>
+  <section class="ward">
+    <h1>من يستطيع أن يعطي هذا المريض دماً؟</h1>
+    <p class="lead">اختر فصيلة المريض، وشاهد الأكياس المناسبة له من مخزون اليوم.</p>
+    <svg class="rack" role="group" aria-label="مخزون الدم حسب الفصيلة"></svg>
+    <p class="answer" role="status"></p>
+  </section>
+  <section class="cards">
+    <form id="donate" data-in>
+      <h2>احجز موعد تبرع</h2>
+      <p>كيس واحد منك يكفي لإنقاذ مريض ينتظر اليوم.</p>
+      <label class="field"><span>الاسم</span><input name="name" required minlength="3" maxlength="60" autocomplete="off"></label>
+      <label class="field"><span>فصيلة دمك</span><select name="type" class="types"></select></label>
+      <label class="field"><span>آخر تبرع (إن وجد)</span><input name="last" type="date"></label>
+      <label class="field"><span>يوم الزيارة</span><input name="day" type="date" required></label>
+      <button class="btn">احجز الموعد</button><p class="done" role="status"></p>
+    </form>
+    <form id="request" data-in>
+      <h2>طلب دم لمستشفى</h2>
+      <p>يحسب النظام خطة الصرف قبل أن يصل طلبك إلى الموظف.</p>
+      <label class="field"><span>المستشفى</span><select name="hospital" class="hospitals"></select></label>
+      <label class="field"><span>فصيلة المريض</span><select name="type" class="types"></select></label>
+      <label class="field"><span>عدد الأكياس</span><input name="units" type="number" min="1" max="20" value="2" required></label>
+      <label class="field"><span>الاستعجال</span><select name="urgency"><option value="critical">طارئ</option><option value="soon">خلال اليوم</option><option value="planned">عملية مجدولة</option></select></label>
+      <button class="btn">أرسل الطلب</button><p class="done" role="status"></p>
+    </form>
+  </section>
+  <form id="track" data-in>
+    <h2>تابع طلبك أو موعدك</h2>
+    <label class="field"><span>رمز المتابعة</span><input name="code" required maxlength="10" dir="ltr" autocomplete="off"></label>
+    <button class="btn">اعرض الحالة</button><p class="done" role="status"></p>
+  </form>
+</main>
+<footer class="notice">
+  <p>موقع تجريبي من أعمال <a href="https://eai24052-sketch.github.io/cv/">مالك الاشتر مازن</a>، لا يمثل أي جهة رسمية. البيانات افتراضية وتتجدد يومياً، فلا تكتب معلومات شخصية حقيقية.</p>
+  <p><a href="/staff">دخول الموظفين</a> · <a href="https://github.com/eai24052-sketch/qatra">الكود على GitHub</a></p>
+</footer>
+</body>
+</html>

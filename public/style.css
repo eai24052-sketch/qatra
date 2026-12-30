@@ -1,0 +1,44 @@
+/* Clinic white, blood and plasma */
+:root { --theme: #A8102A; --bg: #EEF2F7; --fg: #1C2440; --accent: #A8102A; --on-accent: #fff; --panel: #fff; --line: #C9D2E0; --radius: .9rem; --font: "Readex Pro", Tahoma, sans-serif; --display: var(--font); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 78rem; margin: 0 auto; padding: 1.1rem 1.25rem; }
+.logo { color: var(--accent); font-size: 1.7rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+nav a { text-decoration: none; } nav a:hover { color: var(--accent); }
+.ward { max-width: 78rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; text-align: center; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.35; }
+.lead { margin-top: .6rem; font-size: 1.15rem; }
+.rack { display: block; width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; }
+.rail { stroke: #8E9BB3; stroke-width: 7; stroke-linecap: round; }
+.hook { stroke: #8E9BB3; stroke-width: 3; fill: none; }
+.bag { cursor: pointer; outline: none; }
+.bag .swing { transform-box: fill-box; transform-origin: 50% 0; transition: opacity .4s; }
+.bag .film { fill: #fff; stroke: #B5C0D3; stroke-width: 2.5; transition: stroke .3s; }
+.bag .fluid { fill: #B3122B; } .bag .back { fill: #D9485C; }
+.bag text { text-anchor: middle; font-weight: 700; }
+.bag .type { font-size: 25px; fill: #1C2440; } .bag .units { font-size: 16px; font-weight: 600; fill: #1C2440; }
+.bag .label { fill: #fff; } .bag .low { fill: #F0B94D; }
+.bag:hover .film, .bag:focus-visible .film { stroke: #1C2440; stroke-width: 4; }
+.rack.asking .bag:not(.gives) .swing { opacity: .28; }
+.tube { fill: none; stroke: #D9E0EB; stroke-width: 7; stroke-linecap: round; }
+.flow { fill: none; stroke: #B3122B; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.patient circle { fill: #1C2440; } .patient text { fill: #fff; text-anchor: middle; font-weight: 700; font-size: 34px; } .patient .small { font-size: 15px; font-weight: 400; }
+.answer { min-height: 3.5rem; margin-top: 1rem; font-size: 1.2rem; font-weight: 600; }
+.cards { display: grid; gap: 1.5rem; max-width: 78rem; margin: 0 auto; padding: 0 1.25rem; }
+#donate, #request, #track { display: grid; gap: 1rem; align-content: start; padding: 2rem; border-radius: 1.6rem; background: var(--panel); }
+#donate { background: var(--accent); color: #fff; --focus: #F0B94D; } #donate .field input, #donate .field select { color: var(--fg); border-color: transparent; }
+#donate .btn { background: #F0B94D; color: #1C2440; }
+h2 { font-size: 1.7rem; } .btn { justify-self: start; }
+.done { font-weight: 600; } .done:empty { display: none; }
+#track { max-width: 75.500rem; margin: 1.5rem auto; background: none; border: 2px dashed var(--line); } 
+@media (min-width: 50rem) { .cards { grid-template-columns: 1fr 1fr; } #track { grid-template-columns: 1fr 16rem auto; align-items: end; } #track .done { grid-column: 1 / -1; } }
+@media (max-width: 78rem) { #track { margin-inline: 1.25rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bag .swing { animation: swing 4.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.7s); }
+  @keyframes swing { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+  .flow { animation: pour .9s cubic-bezier(.5, 0, .3, 1) forwards; animation-delay: calc(var(--n) * .08s); }
+  .patient { animation: beat 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.06); } 28% { transform: scale(.99); } }
+}
+@media (prefers-reduced-motion: reduce) { .flow { stroke-dashoffset: 0; } }
+@keyframes pour { to { stroke-dashoffset: 0; } }
+.types { direction: ltr; text-align: right; }
